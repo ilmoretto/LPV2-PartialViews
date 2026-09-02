@@ -8,7 +8,35 @@ public class HomeController : Controller
 {
     public IActionResult Index()
     {
-        return View();
+        var servicos = new List<ServicoModel>
+        {
+            new ServicoModel
+            {
+                Id = 1,
+                Nome = "Desenvolvimento Web",
+                Descricao = "Criação de aplicações web modernas, responsivas e escaláveis com .NET.",
+                Preco = 3500.00m,
+                Disponivel = true
+            },
+            new ServicoModel
+            {
+                Id = 2,
+                Nome = "Consultoria em Nuvem",
+                Descricao = "Arquitetura, migração e otimização de infraestrutura em serviços de nuvem.",
+                Preco = 2800.00m,
+                Disponivel = true
+            },
+            new ServicoModel
+            {
+                Id = 3,
+                Nome = "Auditoria de Segurança",
+                Descricao = "Análise abrangente de vulnerabilidades e testes de segurança em sistemas.",
+                Preco = 4200.00m,
+                Disponivel = false
+            }
+        };
+
+        return View(servicos);
     }
 
     public IActionResult Privacy()
